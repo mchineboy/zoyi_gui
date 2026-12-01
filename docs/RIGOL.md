@@ -4,6 +4,22 @@ This fork branch adds a separate Rigol window to the same executable. The
 default launch still opens the original ZOYI/OpenOSC interface. The Rigol
 branch is independent of the Linux ARM64 packaging contribution upstream.
 
+## ARM64 AppImage
+
+The fork's [Releases](https://github.com/mchineboy/zoyi_gui/releases) page
+provides `zoyi_gui-rigol-linux-aarch64.AppImage`. This build uses Debian 13
+Trixie's Qt 6.8.2 and is intended for 64-bit Raspberry Pi OS / Debian 13.
+It is not a build for 32-bit systems or Debian 12 / Bookworm.
+
+```sh
+chmod +x zoyi_gui-rigol-linux-aarch64.AppImage
+./zoyi_gui-rigol-linux-aarch64.AppImage --rigol
+```
+
+Without `--rigol`, it opens the original ZOYI interface. If FUSE is unavailable,
+add `--appimage-extract-and-run` before the application arguments. The release
+also includes checksums and build/verification information.
+
 ## Build and launch
 
 On Debian or Ubuntu, install the distribution's Qt development packages:

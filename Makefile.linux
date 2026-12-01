@@ -2,7 +2,7 @@
 #
 #   Debian/Ubuntu: apt install qt6-base-dev libqt6serialport6-dev
 #   make -f Makefile.linux
-#   make -f Makefile.linux appimage LINUXDEPLOY=<linuxdeploy-x86_64.AppImage>
+#   make -f Makefile.linux appimage LINUXDEPLOY=<linuxdeploy-$(uname -m).AppImage>
 #                                   (needs linuxdeploy-plugin-qt next to it or on PATH)
 #
 # QT_DIR=<Qt>/6.x/gcc_64 builds against an official Qt install instead of the
@@ -60,12 +60,14 @@ $(BUILD)/moc_%.o: $(BUILD)/moc_%.cpp
 # AppImage: linuxdeploy copies the binary, Qt's libraries and plugins (QMAKE
 # tells its Qt plugin which Qt) and the icon into an AppDir and packs it.
 APPDIR      := $(BUILD)/AppDir
-APPIMAGE    := $(BUILD)/zoyi_gui-x86_64.AppImage
-LINUXDEPLOY ?= linuxdeploy-x86_64.AppImage # An absolute path, or one on PATH.
+# Native builds: x86_64 on PCs, aarch64 on 64-bit Raspberry Pi/ARM Linux.
+ARCH        ?= $(shell uname -m)
+APPIMAGE    := $(BUILD)/zoyi_gui-$(ARCH).AppImage
+LINUXDEPLOY ?= linuxdeploy-$(ARCH).AppImage # An absolute path, or one on PATH.
 
 appimage: $(TARGET)
 	rm -rf $(APPDIR) $(APPIMAGE)
-	cd $(BUILD) && QMAKE=$(if $(QT_DIR),$(QT_DIR)/bin/qmake,qmake6) OUTPUT=zoyi_gui-x86_64.AppImage \
+	cd $(BUILD) && QMAKE=$(if $(QT_DIR),$(QT_DIR)/bin/qmake,qmake6) OUTPUT=zoyi_gui-$(ARCH).AppImage \
 	  $(LINUXDEPLOY) --appdir AppDir -e zoyi_gui \
 	  -d $(CURDIR)/packaging/zoyi_gui.desktop -i $(CURDIR)/packaging/zoyi_gui.png \
 	  --plugin qt --output appimage
