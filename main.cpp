@@ -23,6 +23,7 @@
 #endif
 
 #include "ui/mainwindow.h"
+#include "ui/rigolwindow.h"
 #include "ui/theme.h"
 
 // Static Qt: pull the Windows platform plugin in. It is linked first in the
@@ -160,10 +161,26 @@ int main(int argc, char **argv)
     QString autoPort;
     bool verbose = false;
     int mcpPort = 0;
+    bool rigolMode = false;
+    int rigolPort = 5555;
     for (int i = 1; i < argc; ++i) {
         const QString arg = QString::fromLocal8Bit(argv[i]);
         if (arg == QLatin1String("-v") || arg == QLatin1String("--verbose"))
             verbose = true;
+        else if (arg == QLatin1String("--rigol"))
+            rigolMode = true;
+        else if (arg.startsWith(QLatin1String("--rigol="))) {
+            rigolMode = true;
+            autoPort = arg.mid(8);
+        }
+        else if (arg.startsWith(QLatin1String("--rigol-port="))) {
+            bool ok = false;
+            rigolPort = arg.mid(13).toInt(&ok);
+            if (!ok || rigolPort < 1 || rigolPort > 65535) {
+                std::fprintf(stderr, "Invalid --rigol-port (1..65535 required)\n");
+                return 2;
+            }
+        }
         else if (arg == QLatin1String("--mcp"))
             mcpPort = 8765;
         else if (arg.startsWith(QLatin1String("--mcp="))) {
@@ -177,6 +194,15 @@ int main(int argc, char **argv)
             autoPort = arg;
     }
 
+    if (rigolMode) {
+        if (mcpPort) {
+            std::fprintf(stderr, "MCP is only available in OpenOSC mode, not Rigol mode\n");
+            return 2;
+        }
+        RigolWindow win(autoPort, quint16(rigolPort));
+        win.show();
+        return app.exec();
+    }
     MainWindow win(autoPort, verbose, mcpPort);
     win.show();
     return app.exec();

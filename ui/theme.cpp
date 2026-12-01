@@ -28,7 +28,8 @@ QString monoFamily()
 {
     static const QString family =
         pickFamily({QStringLiteral("IBM Plex Mono"), QStringLiteral("Cascadia Mono"),
-                    QStringLiteral("Consolas"), QStringLiteral("Menlo")});
+                    QStringLiteral("Consolas"), QStringLiteral("Menlo"),
+                    QStringLiteral("DejaVu Sans Mono"), QStringLiteral("Liberation Mono")});
     return family;
 }
 
@@ -36,7 +37,8 @@ QFont sansFont()
 {
     static const QString family = pickFamily(
         {QStringLiteral("IBM Plex Sans"), QStringLiteral("Segoe UI"),
-         QStringLiteral("Helvetica Neue")});
+         QStringLiteral("Helvetica Neue"), QStringLiteral("DejaVu Sans"),
+         QStringLiteral("Liberation Sans")});
     return QFont(family, 10);
 }
 

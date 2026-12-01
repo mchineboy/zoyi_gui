@@ -102,6 +102,12 @@ You can also pass the port on the command line to connect straight away:
     zoyi_gui COM5
     zoyi_gui -v /dev/ttyACM0      (-v also prints the SCPI traffic)
 
+## Rigol extension (fork branch)
+
+This branch also provides an Ethernet viewer for Rigol DS1000Z scopes.
+Start it with `zoyi_gui --rigol`, enter the scope's LAN address, and connect.
+See [docs/RIGOL.md](docs/RIGOL.md) for controls, capture limits, and tests.
+
 ## MCP server
 
 The app can also act as an MCP (Model Context Protocol) server, so an AI

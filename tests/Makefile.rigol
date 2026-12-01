@@ -1,0 +1,24 @@
+# Run from the repository root: make -f tests/Makefile.rigol check-rigol
+include Makefile.linux
+
+PYTHON ?= python3
+RIGOL_DRIVER_OBJS := $(BUILD)/core/rigolclient.o $(BUILD)/moc_core/rigolclient.o
+RIGOL_GUI_OBJS := $(BUILD)/ui/rigolwindow.o $(BUILD)/ui/theme.o $(BUILD)/moc_ui/rigolwindow.o
+RIGOL_TESTS := $(BUILD)/rigol_client_smoke $(BUILD)/rigol_window_smoke $(BUILD)/rigol_benchmark
+
+$(BUILD)/rigol_client_smoke: tests/rigol_client_smoke.cpp $(RIGOL_DRIVER_OBJS)
+	$(CXX) $(CXXFLAGS) -MMD -MP $< $(RIGOL_DRIVER_OBJS) -o $@ $(LIBS)
+
+$(BUILD)/rigol_window_smoke: tests/rigol_window_smoke.cpp $(RIGOL_DRIVER_OBJS) $(RIGOL_GUI_OBJS)
+	$(CXX) $(CXXFLAGS) -MMD -MP $< $(RIGOL_DRIVER_OBJS) $(RIGOL_GUI_OBJS) -o $@ $(LIBS)
+
+$(BUILD)/rigol_benchmark: tests/rigol_benchmark.cpp $(RIGOL_DRIVER_OBJS)
+	$(CXX) $(CXXFLAGS) -MMD -MP $< $(RIGOL_DRIVER_OBJS) -o $@ $(LIBS)
+
+rigol-tests: $(RIGOL_TESTS)
+
+check-rigol: rigol-tests
+	$(PYTHON) tests/test_rigol_network.py $(BUILD)/rigol_client_smoke $(BUILD)/rigol_window_smoke
+
+-include $(RIGOL_TESTS:%=%.d)
+.PHONY: rigol-tests check-rigol

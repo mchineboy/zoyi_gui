@@ -40,7 +40,7 @@ OBJS := $(patsubst %.cpp,$(BUILD)/%.o,$(SRCS))
 
 # Headers containing Q_OBJECT.
 # core/x.h -> $(BUILD)/moc_core/x.cpp (mirrored under BUILD, keeps names unique).
-MOC_HEADERS := core/scpiclient.h core/framepump.h core/mcpserver.h ui/mainwindow.h ui/waveview.h ui/overview.h \
+MOC_HEADERS := core/rigolclient.h ui/rigolwindow.h core/scpiclient.h core/framepump.h core/mcpserver.h ui/mainwindow.h ui/waveview.h ui/overview.h \
                ui/controldock.h ui/measbar.h ui/dmmpanel.h ui/genpanel.h ui/analysispanel.h ui/calwizard.h
 MOC_OBJS    := $(patsubst %.h,$(BUILD)/moc_%.o,$(MOC_HEADERS))
 
